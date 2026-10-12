@@ -1,92 +1,227 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import GeoPrecio from '../components/GeoPrecio.astro';
 
-const title = 'El Círculo Endonauta | Endonautas';
-const description = 'El paso después de Endonautica: un grupo pequeño de trabajo con acompañamiento para llevar el mapa al terreno. Se abre por cupo. Lista de espera abierta.';
-const WA = 'https://wa.me/56938713033?text=' + encodeURIComponent(
-  'Hola Franco, quiero entrar a la lista de espera del Círculo Endonauta.'
-);
+const title = 'El Círculo Endonauta — Mentoría Grupal | Endonautas';
+const description = 'Mentoría grupal en vivo con Franco Jeria: grupos de 4 a 12 personas, jueves 20:00 (Chile) por Google Meet. Teoría, workbook en vivo y resolución de patrones.';
+
+// Precios fijados por Franco el 2026-10-12, cobro mensual. Moneda por país: <GeoPrecio />.
+const WA_BASE = 'https://wa.me/56938713033?text=';
+const PLANES = [
+  {
+    id: 'circulo', nombre: 'Círculo', usd: 67, clp: '$64.990',
+    freq: '2 encuentros grupales al mes (quincenal)',
+    desc: 'El ritmo sostenible: dos semanas entre encuentros para observar el patrón en tu vida real y volver al grupo a integrarlo.',
+    features: ['2 encuentros grupales en vivo al mes', 'Workbook de cada encuentro', 'Acompañamiento por WhatsApp entre encuentros', 'Ebook Endonautica incluido'],
+    destacado: true,
+  },
+  {
+    id: 'intensivo', nombre: 'Círculo Intensivo', usd: 97, clp: '$94.990',
+    freq: '4 encuentros grupales al mes (1 por semana)',
+    desc: 'Para quien quiere un ritmo semanal constante y sostener el compromiso consigo mismo semana a semana.',
+    features: ['4 encuentros grupales en vivo al mes', 'Workbook de cada encuentro', 'Acompañamiento por WhatsApp entre encuentros', 'Ebook Endonautica incluido'],
+  },
+  {
+    id: 'inmersion', nombre: 'Inmersión', usd: 147, clp: '$139.990',
+    freq: '4 encuentros grupales + 1 sesión individual al mes',
+    desc: 'Todo el Círculo Intensivo más una sesión individual de 60 minutos con Franco cada mes, para trabajar tu proceso en profundidad.',
+    features: ['4 encuentros grupales en vivo al mes', '1 sesión individual de 60 min con Franco al mes', 'Workbook de cada encuentro', 'Acompañamiento por WhatsApp entre encuentros', 'Ebook Endonautica incluido'],
+  },
+].map((p) => {
+  const msg = (precio: string) => WA_BASE + encodeURIComponent(
+    `Hola Franco, quiero postular al Círculo Endonauta, plan ${p.nombre} (${p.freq.replace(/ \(.*\)/, '')}, ${precio}/mes).`);
+  return { ...p, waCl: msg(`${p.clp} CLP`), waExt: msg(`${p.usd} USD`), waAmbos: msg(`${p.usd} USD / ${p.clp} CLP`) };
+});
 ---
 <Layout title={title} description={description}>
   <a slot="nav" href="/" class="nav-back">← El libro</a>
 
   <section class="s s-full">
     <div class="container circ-hero">
-      <p class="kicker">El siguiente nivel</p>
+      <p class="kicker">Mentoría grupal en vivo</p>
       <h1 class="circ-h1">El Círculo Endonauta</h1>
       <p class="circ-lead">
-        <em>Endonautica</em> es el mapa. El Círculo es donde se camina —
-        acompañado, en grupo pequeño, con un ritmo que sostiene el proceso
-        cuando la vida vuelve a su inercia.
+        <em>Endonautica</em> es el mapa. El Círculo es donde se camina: un grupo pequeño de trabajo
+        para mirar el patrón de frente, ponerle freno al autosabotaje y desactivarlo acompañado,
+        no en soledad.
       </p>
-      <a class="btn btn-p btn-lg" href={WA} target="_blank" rel="noopener">Anotarme en la lista de espera</a>
-      <p class="circ-note">Se abre por cupo, unas pocas veces al año. La lista de espera no compromete a nada.</p>
-    </div>
-  </section>
-
-  <section class="s">
-    <div class="container circ-grid">
-      <div class="circ-card">
-        <p class="circ-n">01</p>
-        <h2 class="circ-ch">Qué es</h2>
-        <p class="circ-p">
-          Un grupo reducido que trabaja el material del libro en profundidad,
-          durante varias semanas. No es un curso ni una comunidad abierta: es un
-          espacio cerrado, con las mismas personas de principio a fin, y con
-          Franco acompañando el proceso.
-        </p>
-      </div>
-      <div class="circ-card">
-        <p class="circ-n">02</p>
-        <h2 class="circ-ch">Para quién</h2>
-        <p class="circ-p">
-          Para quien ya leyó <em>Endonautica</em> y reconoció el patrón, pero
-          sabe que leerlo no alcanza. Para quien quiere pasar del concepto a la
-          observación sostenida, sin hacerlo en soledad.
-        </p>
-      </div>
-      <div class="circ-card">
-        <p class="circ-n">03</p>
-        <h2 class="circ-ch">Cómo funciona</h2>
-        <p class="circ-p">
-          Encuentros en vivo, trabajo entre sesiones, y un canal directo para lo
-          que aparece en el camino. Los detalles de fecha, formato y precio se
-          comparten con la lista de espera antes de cada apertura.
-        </p>
+      <div class="circ-hero-actions">
+        <a class="btn btn-p btn-lg" href="#planes">Ver planes y postular</a>
+        <span class="circ-badge">Jueves 20:00 (hora de Chile) · Google Meet · grupos de 4 a 12 personas</span>
       </div>
     </div>
   </section>
 
+  <!-- ── ESTRUCTURA DE CADA ENCUENTRO ── -->
   <section class="s">
+    <div class="container">
+      <div class="circ-header-center">
+        <p class="kicker">Cómo trabajamos</p>
+        <h2 class="s-h">Cómo se vive cada encuentro</h2>
+        <p class="circ-p" style="max-width: 60ch; margin: 0 auto 2.5rem;">
+          No son clases para tomar apuntes. Cada encuentro dura entre 60 y 90 minutos
+          y se divide en tres momentos:
+        </p>
+      </div>
+
+      <div class="circ-grid">
+        <div class="circ-card">
+          <p class="circ-n">Bloque 01 · Teoría</p>
+          <h3 class="circ-ch">Comprensión del mapa</h3>
+          <p class="circ-p">
+            Aterrizamos el concepto del encuentro (la sombra, el observador, la ley del espejo,
+            el lenguaje implícito o la herida activa) para entender qué mecanismo está operando en ti.
+          </p>
+        </div>
+        <div class="circ-card">
+          <p class="circ-n">Bloque 02 · Práctica</p>
+          <h3 class="circ-ch">Workbook en vivo</h3>
+          <p class="circ-p">
+            Nada de "tareas para la casa" que nunca se hacen. En el mismo encuentro abres el workbook
+            y bajas a papel tu situación real: dónde aparece el patrón y qué emoción lo sostiene.
+          </p>
+        </div>
+        <div class="circ-card">
+          <p class="circ-n">Bloque 03 · Integración</p>
+          <h3 class="circ-ch">Compartir y resolver</h3>
+          <p class="circ-p">
+            Compartimos lo descubierto y resolvemos las dudas de los patrones que trabajó cada persona,
+            con la devolución directa de Franco para dar el siguiente paso.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── QUÉ INCLUYE Y PARA QUIÉN ES ── -->
+  <section class="s s-alt">
+    <div class="container circ-details">
+      <div class="circ-detail-col">
+        <h3 class="circ-sh">Qué incluye</h3>
+        <ul class="circ-list">
+          <li><strong>Encuentros en vivo los jueves a las 20:00 (hora de Chile)</strong> por Google Meet, con Franco en cámara guiando y respondiendo en directo.</li>
+          <li><strong>Un workbook para cada encuentro</strong>, preparado por Franco semana a semana.</li>
+          <li><strong>Acompañamiento por WhatsApp</strong> entre encuentros, en un grupo privado con tus compañeros de ciclo.</li>
+          <li><strong>Ebook <em>Endonautica</em> incluido</strong>.</li>
+          <li><strong>Grupo íntimo de 4 a 12 personas:</strong> cada persona tiene espacio para trabajar su patrón en el encuentro.</li>
+        </ul>
+      </div>
+
+      <div class="circ-detail-col">
+        <h3 class="circ-sh">Para quién es (y para quién no)</h3>
+        <p class="circ-p" style="margin-bottom: 1rem;">
+          <strong>Es para ti si:</strong> ya reconociste que tropiezas con la misma piedra, quieres mirarte con honestidad y buscas un espacio guiado para sostener el compromiso contigo.
+        </p>
+        <p class="circ-p" style="color: var(--text-dim);">
+          <em>No es para ti si:</em> buscas que alguien te salve o haga el trabajo por ti (aquí la transformación depende de tu trabajo interior), esperas fórmulas mágicas, o atraviesas una urgencia psiquiátrica aguda (esto es un espacio de autoconocimiento, no atención clínica de urgencia).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PLANES Y POSTULACIÓN ── -->
+  <section class="s" id="planes">
+    <div class="container">
+      <div class="circ-header-center">
+        <p class="kicker">Planes · mensualidad</p>
+        <h2 class="s-h">Elige tu ritmo de trabajo</h2>
+        <p class="circ-p" style="max-width: 58ch; margin: 0 auto 2.5rem;">
+          Postulas por WhatsApp, conversamos brevemente y, si es el espacio adecuado para ti,
+          te envío el enlace de pago. El grupo comienza al completar el cupo mínimo y te aviso
+          la fecha de inicio por WhatsApp.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        {PLANES.map((p) => (
+          <div class={`price-card${p.destacado ? ' featured' : ''}`}>
+            {p.destacado
+              ? <span class="price-tag">Recomendado · ritmo sostenible</span>
+              : <span class="price-tag-sub">{p.id === 'inmersion' ? 'Incluye sesión individual' : 'Ritmo semanal'}</span>}
+            <h3 class="price-title">{p.nombre}</h3>
+            <p class="price-freq">{p.freq} · 60 a 90 min por encuentro</p>
+            <div class="price-num">
+              <span class="price-val geo-ext">${p.usd}</span><span class="price-curr geo-ext">USD / mes</span>
+              <span class="price-val geo-cl">{p.clp}</span><span class="price-curr geo-cl">CLP / mes</span>
+            </div>
+            <p class="price-clp geo-ambos">o {p.clp} CLP / mes</p>
+            <p class="price-desc">{p.desc}</p>
+            <ul class="price-features">
+              {p.features.map((f) => <li>✓ {f}</li>)}
+            </ul>
+            <a class={`btn ${p.destacado ? 'btn-p' : 'btn-o'} btn-block wa-geo`} href={p.waAmbos}
+               data-wa-cl={p.waCl} data-wa-ext={p.waExt} target="_blank" rel="noopener">
+              Postular por WhatsApp
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <p class="circ-guarantee-note">
+        Garantía del primer encuentro: si después del primer encuentro sientes que este espacio no es para ti,
+        te devuelvo lo que pagaste.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── CIERRE ── -->
+  <section class="s s-darker">
     <div class="container circ-cta">
-      <h2 class="s-h">¿Todavía no leíste el libro?</h2>
+      <h2 class="s-h">¿Prefieres empezar leyendo a tu propio ritmo?</h2>
       <p class="circ-p">
-        El Círculo empieza donde termina <em>Endonautica</em>. Si aún no lo
-        tienes, ese es el primer paso.
+        Si todavía no quieres entrar a un grupo y prefieres estudiar el mapa por tu cuenta,
+        el libro digital <em>Endonautica</em> está disponible con entrega inmediata.
       </p>
-      <a class="btn btn-o" href="/">Ver el libro — $17</a>
+      <a class="btn btn-o" href="/">Ver el libro completo</a>
     </div>
   </section>
+  <GeoPrecio />
 </Layout>
 
 <style>
-  .circ-hero { max-width: 60ch; }
-  .kicker { font-size: .9rem; color: var(--accent); font-weight: 550; margin-bottom: .6rem; }
+  .circ-hero { max-width: 68ch; }
+  .kicker { font-size: .88rem; color: var(--accent); font-weight: 600; margin-bottom: .6rem; text-transform: uppercase; letter-spacing: .04em; }
   .circ-h1 {
     font-family: var(--font-display); font-weight: 600;
-    font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.1;
+    font-size: clamp(2.3rem, 5vw, 3.4rem); line-height: 1.1;
     letter-spacing: -.03em; margin-bottom: 1.2rem; text-wrap: balance;
   }
-  .circ-lead { font-size: 1.08rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 2rem; text-wrap: pretty; }
+  .circ-lead { font-size: 1.1rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 2rem; text-wrap: pretty; }
   .circ-lead em, .circ-p em { color: var(--text); font-style: italic; }
-  .circ-note { font-size: .82rem; color: var(--text-dim); margin-top: 1rem; }
+  .circ-hero-actions { display: flex; flex-direction: column; gap: .8rem; align-items: flex-start; }
+  .circ-badge { font-size: .85rem; color: var(--accent); background: var(--accent-soft); padding: .35rem .8rem; border-radius: 20px; border: 1px solid var(--border); }
 
-  .circ-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
-  .circ-card { background: var(--surface); border: 1px solid var(--border); border-top: 2px solid var(--accent); border-radius: var(--radius); padding: 1.8rem; }
-  .circ-n { font-family: var(--font-mono, var(--font-body)); font-size: .82rem; color: var(--text-dim); margin-bottom: .5rem; }
-  .circ-ch { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; color: var(--text); margin-bottom: .7rem; letter-spacing: -.02em; }
+  .circ-header-center { text-align: center; }
+  .circ-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .circ-card { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 1.8rem; }
+  .circ-n { font-family: var(--font-mono, var(--font-body)); font-size: .8rem; color: var(--accent); font-weight: 600; margin-bottom: .6rem; }
+  .circ-ch { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; color: var(--text); margin-bottom: .7rem; letter-spacing: -.02em; }
   .circ-p { font-size: .96rem; line-height: 1.7; color: var(--text-muted); text-wrap: pretty; }
 
-  .circ-cta { max-width: 52ch; }
-  .circ-cta .btn { margin-top: 1.2rem; }
+  .circ-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; }
+  .circ-sh { font-family: var(--font-display); font-size: 1.35rem; color: var(--text); margin-bottom: 1.2rem; font-weight: 600; }
+  .circ-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .8rem; font-size: .95rem; color: var(--text-muted); }
+  .circ-list strong { color: var(--text); }
+
+  /* Pricing */
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; max-width: 1080px; margin: 0 auto; }
+  .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2.2rem 2rem; display: flex; flex-direction: column; position: relative; }
+  .price-card.featured { border-color: var(--accent); box-shadow: var(--shadow); background: var(--surface-alt, var(--surface)); }
+  .price-tag { align-self: flex-start; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; background: var(--accent); color: var(--accent-ink); padding: .25rem .7rem; border-radius: 12px; margin-bottom: 1rem; }
+  .price-tag-sub { align-self: flex-start; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--text-dim); border: 1px solid var(--border); padding: .25rem .7rem; border-radius: 12px; margin-bottom: 1rem; }
+  .price-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--text); margin-bottom: .3rem; }
+  .price-freq { font-size: .88rem; color: var(--text-dim); margin-bottom: 1.2rem; }
+  .price-num { display: flex; align-items: baseline; gap: .3rem; margin-bottom: .2rem; }
+  .price-val { font-family: var(--font-display); font-size: 2.8rem; font-weight: 700; color: var(--text); line-height: 1; }
+  .price-curr { font-size: 1rem; color: var(--text-muted); font-weight: 600; }
+  .price-clp { font-size: .82rem; color: var(--text-dim); margin-bottom: 1.2rem; }
+  .price-desc { font-size: .92rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem; }
+  .price-features { list-style: none; padding: 0; margin: 0 0 2rem 0; display: flex; flex-direction: column; gap: .6rem; font-size: .9rem; color: var(--text-muted); }
+  .price-features li { display: flex; gap: .5rem; }
+  .btn-block { width: 100%; text-align: center; margin-top: auto; }
+  .circ-guarantee-note { text-align: center; font-size: .82rem; color: var(--text-dim); margin-top: 2rem; font-style: italic; }
+
+  .circ-cta { max-width: 58ch; text-align: center; margin: 0 auto; }
+  .circ-cta .btn { margin-top: 1.4rem; }
 </style>
+

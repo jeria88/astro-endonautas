@@ -56,6 +56,7 @@ const FAQ = [
 
 const title = 'Test de heridas de infancia — descubre tu máscara | Endonautas';
 const description = 'Test gratis de las 5 heridas de la infancia: abandono, rechazo, humillación, traición e injusticia. Cinco preguntas, sin registro, y descubres qué máscara construiste.';
+import GeoPrecio from '../components/GeoPrecio.astro';
 ---
 
 <Layout title={title} description={description}>
@@ -143,6 +144,16 @@ const description = 'Test gratis de las 5 heridas de la infancia: abandono, rech
               esta herida y las otras cuatro, el marco completo del viaje interior.
             </p>
             <a class="btn btn-p rl-btn" id="r-libro" href="/">Ver el libro completo — $17</a>
+          </div>
+
+          <!-- BLOQUE CÍRCULO: Para quien no quiere hacerlo solo -->
+          <div class="r-circulo">
+            <div class="rc-badge">Acompañamiento en Vivo</div>
+            <p class="rc-t">
+              <strong>¿Reconociste el patrón pero te cuesta sostener el cambio solo?</strong><br/>
+              En el <em>Círculo Endonauta</em> trabajamos en grupo pequeño (4 a 12 personas) con Franco en vivo para desmontar esta máscara con teoría, un workbook práctico y resolución de patrones.
+            </p>
+            <a class="btn btn-o rc-btn" href="/circulo/">Conocer el Círculo — desde <span class="geo-ext">$67 USD</span><span class="geo-cl">$64.990</span></a>
           </div>
 
           <div class="r-ctas">
@@ -417,6 +428,21 @@ const description = 'Test gratis de las 5 heridas de la infancia: abandono, rech
     .rl-t em { color: var(--c); font-style: normal; }
     .rl-btn { display: inline-block; }
 
+    .r-circulo {
+      margin-top: 1.2rem; padding: 1.5rem 1.7rem;
+      border: 1px solid rgba(224, 169, 109, 0.35); border-left: 2px solid var(--am);
+      border-radius: 12px; background: rgba(224, 169, 109, 0.04);
+    }
+    .rc-badge {
+      display: inline-block; font-size: .75rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: .04em; color: var(--am); background: rgba(224, 169, 109, 0.12);
+      padding: .25rem .6rem; border-radius: 6px; margin-bottom: .8rem;
+    }
+    .rc-t { color: var(--txt); font-size: .92rem; line-height: 1.62; max-width: 54ch; margin-bottom: 1.1rem; }
+    .rc-t em { color: var(--am); font-style: italic; }
+    .rc-t strong { color: var(--text); }
+    .rc-btn { display: inline-block; }
+
     .r-ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
     .r-mas { margin-top: 1.4rem; font-size: .88rem; }
     .r-mas a { color: var(--c); text-decoration: none; border-bottom: 1px solid var(--cg); }
@@ -483,4 +509,5 @@ const description = 'Test gratis de las 5 heridas de la infancia: abandono, rech
       .l-row .btn, .rl-btn { display: flex; width: 100%; }
     }
   </style>
+  <GeoPrecio />
 </Layout>

@@ -1,0 +1,31 @@
+---
+// Muestra precios en la moneda del visitante: Chile → CLP, resto → USD. El país lo da
+// /cdn-cgi/trace (endonautas.cl va por Cloudflare, mismo origen). Sin respuesta en 3 s,
+// o en `npm run dev` (no existe /cdn-cgi/), queda el modo "ambos".
+// Uso: .geo-cl / .geo-ext / .geo-ambos en el texto; .wa-geo + data-wa-cl / data-wa-ext en enlaces.
+---
+<script>
+  const ctrl = new AbortController();
+  setTimeout(() => ctrl.abort(), 3000);
+  fetch('/cdn-cgi/trace', { signal: ctrl.signal })
+    .then((r) => (r.ok ? r.text() : ''))
+    .then((t) => {
+      const loc = (t.match(/^loc=(\w+)$/m) || [])[1];
+      if (!loc) return;
+      const geo = loc === 'CL' ? 'cl' : 'ext';
+      document.documentElement.dataset.geo = geo;
+      document.querySelectorAll<HTMLAnchorElement>('.wa-geo').forEach((a) => {
+        const href = geo === 'cl' ? a.dataset.waCl : a.dataset.waExt;
+        if (href) a.href = href;
+      });
+    })
+    .catch(() => {});
+</script>
+
+<style is:global>
+  .geo-cl { display: none; }
+  html[data-geo="cl"] .geo-cl { display: inline; }
+  html[data-geo="cl"] .geo-ext,
+  html[data-geo="cl"] .geo-ambos,
+  html[data-geo="ext"] .geo-ambos { display: none; }
+</style>
