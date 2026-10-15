@@ -279,10 +279,40 @@ const description = 'Test gratis de 5 preguntas sobre autoestima y autoconcepto 
 
       const track = (ev, props) => { if (window.umami) window.umami.track(ev, props); };
       track('test-autoestima-completado', { bloqueo: b.id });
-      $('lead-form').addEventListener('submit', () => {
+      const form = $('lead-form');
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('button[type="submit"]');
+        const origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Enviando mapa...';
         track('test-autoestima-lead-submit', { bloqueo: b.id });
         if (window.fbq) window.fbq('track', 'Lead', { content_name: 'test-autoestima', bloqueo: b.id });
-      });
+
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.exito !== false) {
+            form.innerHTML = `
+              <div class="l-success">
+                <div class="l-check">✓</div>
+                <p class="l-stitle">¡Tu mapa va en camino!</p>
+                <p class="l-stext">Revisa tu correo en los próximos minutos. Te enviamos la guía práctica y tu espejo en PDF.</p>
+              </div>
+            `;
+          } else {
+            btn.disabled = false;
+            btn.textContent = origText;
+            alert(data.mensaje || 'Hubo un inconveniente al enviar. Intenta de nuevo.');
+          }
+        } catch (err) {
+          form.submit();
+        }
+      };
       $('r-libro').addEventListener('click', () => {
         track('test-autoestima-cta-libro', { bloqueo: b.id });
       });
@@ -403,6 +433,18 @@ const description = 'Test gratis de 5 preguntas sobre autoestima y autoconcepto 
       background: rgba(126,204,205,.05); border: 1px solid rgba(126,204,205,.22);
       border-radius: 12px;
     }
+    .l-success { text-align: center; padding: 1rem 0; }
+    .l-check {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(126,204,205,.15); border: 1px solid var(--c);
+      color: var(--c); font-size: 1.3rem; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto .8rem;
+    }
+    .l-stitle {
+      font-family: var(--fd); font-weight: 400; font-size: 1.25rem; color: var(--text);
+      margin-bottom: .4rem;
+    }
+    .l-stext { font-size: .92rem; color: var(--mut); line-height: 1.6; max-width: 44ch; margin: 0 auto; }
     .l-lead { color: var(--txt); font-size: .92rem; line-height: 1.6; max-width: 54ch; margin-bottom: 1.1rem; }
     .l-lead em { color: var(--c); font-style: normal; }
     .l-row { display: flex; gap: .7rem; flex-wrap: wrap; }
