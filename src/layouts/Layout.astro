@@ -9,6 +9,8 @@ interface Props {
   ogImage?: string;
   ogType?: string;
   navHideCta?: boolean;
+  /** No carga el píxel de Meta (páginas cuyo tema roza la salud, p. ej. /circulo/). */
+  sinPixel?: boolean;
 }
 
 const {
@@ -17,12 +19,13 @@ const {
   ogImage = '/og/default.jpg',
   ogType = 'website',
   navHideCta = false,
+  sinPixel = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 ---
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-sin-pixel={sinPixel ? '1' : undefined}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -84,6 +87,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
   <!-- Meta Pixel (pixel endonautas.com, dataset 860717205439662) — solo PageView acá;
        InitiateCheckout/Purchase se disparan donde ocurre la acción real. -->
   <script is:inline>
+    if (!document.documentElement.hasAttribute('data-sin-pixel')) {
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -94,9 +98,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     'https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', '860717205439662');
     fbq('track', 'PageView');
+    }
   </script>
-  <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=860717205439662&ev=PageView&noscript=1" /></noscript>
+  {!sinPixel && (
+    <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=860717205439662&ev=PageView&noscript=1" /></noscript>
+  )}
 
   <slot name="head" />
 </head>
