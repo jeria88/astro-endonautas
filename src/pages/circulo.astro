@@ -1,30 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-// «Sin Batería»: foros pagados por nicho (reemplaza a los planes mensuales del Círculo, 2026-12-05).
-// Textos: ../foros/03_contenido/02_pagina_circulo.md · links: ../foros/04_pagos/links.md
-const title = 'Sin Batería · foros en vivo sobre el agotamiento | Endonautas';
-const description = 'Foros en vivo de 55 minutos: trabajo, crianza y negocio propio. Entrada $14.990 CLP o 15 USD. Espacio grupal de autoconocimiento, online.';
+// Círculo Endonautas (2026-12-17, decisión de Franco): comunidad gratuita en Discord para quienes
+// empiezan mucho y terminan poco (el patrón puer aeternus). La guía Franco: un círculo en vivo cada
+// lunes, 20:00 (Chile). Círculo cero el lunes 28-12-2026; temporada 1: 12 lunes, del 04-01 al 22-03-2027.
+// Los foros «Sin Batería» (2026-12-05, commit 74562bd) quedaron en pausa hasta marzo; esta misma URL
+// es la que nombra el libro («el Círculo»), por eso la comunidad vive aquí.
+const title = 'Círculo Endonautas · para quienes empiezan mucho y terminan poco | Endonautas';
+const description = 'Comunidad gratuita en Discord con un círculo en vivo cada lunes, guiado por Franco Jeria: elegir una cosa, sostenerla y terminarla. Primer círculo: lunes 28 de diciembre, 20:00 (Chile).';
 
-const MP = 'https://www.mercadopago.cl/checkout/v1/redirect?pref_id=';
+// Mientras no exista la invitación permanente de Discord, se entra pidiendo el enlace por WhatsApp.
+// Cuando exista, ENTRAR pasa a ser esa invitación (discord.gg/…) y cambia la nota del hero.
+const ENTRAR = 'https://wa.me/56938713033?text=' + encodeURIComponent('Hola Franco, quiero entrar al Círculo Endonautas');
+
 const PAYPAL = 'https://www.paypal.com/ncp/payment/';
 const PRODUCTOS = {
-  'foro-trabajo-1712': {
-    nombre: 'Entrada · Trabajo · jueves 17-12',
-    cl: { precio: '$14.990 CLP', url: MP + '1423239286-a406a441-6dd7-40af-939b-1a5746087e54' },
-    ext: { precio: '15 USD', url: PAYPAL + 'PLB-JXAL782L9QEY' },
-    cierra: '2026-12-17T20:00:00-03:00',
-  },
-  'programa-trabajo': {
-    nombre: 'Programa de 6 meses · Trabajo · pago único',
-    cl: { precio: '$149.990 CLP', url: MP + '1423239286-df1b91cf-30c6-4fd2-9652-3a78d2b59121' },
-    ext: { precio: '150 USD', url: PAYPAL + 'PLB-AH2Y6TSER5YA' },
-  },
-  'cuotas-trabajo': {
-    nombre: 'Programa de 6 meses · Trabajo · 6 cuotas',
-    cl: { precio: '6 × $27.490 CLP', url: 'https://www.mercadopago.cl/subscriptions/checkout?preapproval_plan_id=6ee7b167d04249528f21f40d12e25f7f' },
-    ext: { precio: '6 × 27,50 USD', url: 'https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-1WJ33714P2535012CNMKF3ZA' },
-  },
   consultoria: {
     nombre: 'Consultoría intrapersonal 1:1 · 90 minutos',
     cl: { precio: '$69.990 CLP', url: 'https://app.endonautas.cl/pago/consultoria/?origen=circulo' },
@@ -32,24 +22,14 @@ const PRODUCTOS = {
   },
 };
 
-const PUERTAS = [
-  { id: 'trabajo', nombre: 'Trabajo', para: 'Para quienes trabajan, con empleo o por cuenta propia.',
-    mira: 'La carga, el correo de las once de la noche y la dificultad de decir que no.',
-    cuando: 'Jueves 20:00', fechas: '17 de diciembre · 14 de enero · 11 de febrero · 11 de marzo · 8 de abril' },
-  { id: 'crianza', nombre: 'Crianza', para: 'Para madres, padres y quienes crían.',
-    mira: 'La carga que no se ve, la paciencia al final del día, pedir y repartir.',
-    cuando: 'Jueves 21:00', fechas: '21 de enero · 18 de febrero · 18 de marzo · 15 de abril' },
-  { id: 'negocio', nombre: 'Negocio', para: 'Para quienes tienen un negocio propio.',
-    mira: 'El negocio que depende de una sola persona, delegar y desconectarse.',
-    cuando: 'Jueves 20:00', fechas: '28 de enero · 25 de febrero · 25 de marzo · 22 de abril' },
-];
-
-const CALENDARIO = [
-  ['Diciembre', '17-12', '—', '—', '—'],
-  ['1', '14-01', '21-01', '28-01', '04-02 · Bajar las revoluciones'],
-  ['2', '11-02', '18-02', '25-02', '04-03 · por anunciar'],
-  ['3', '11-03', '18-03', '25-03', '01-04 · por anunciar'],
-  ['4', '08-04', '15-04', '22-04', '29-04 · por anunciar'],
+// Frases en primera persona: así se describe quien vive el patrón (no con la palabra «puer»).
+const FRASES = [
+  'Tengo varios proyectos empezados y ninguno terminado.',
+  'Siento que mi vida de verdad todavía no empieza.',
+  'Cuando algo se vuelve rutina, pierdo las ganas y salto a lo siguiente.',
+  'Antes de empezar, necesito estar seguro de que va a salir bien.',
+  'Me cuesta elegir, porque elegir una cosa es renunciar a las otras.',
+  'Sé lo que tengo que hacer. Lo que no entiendo es por qué no lo hago.',
 ];
 ---
 <Layout title={title} description={description} sinPixel>
@@ -57,117 +37,75 @@ const CALENDARIO = [
 
   <section class="s">
     <div class="container sb-hero">
-      <p class="sb-kicker">Foros en vivo</p>
-      <h1 class="sb-h1">Sin Batería</h1>
-      <p class="sb-sub">El agotamiento en el trabajo, en la crianza y en el negocio propio.</p>
-      <p class="sb-p">55 minutos en vivo por Google Meet. Una idea, una hoja de trabajo que se escribe ahí mismo y un momento para compartir, solo para quien quiera.</p>
-      <p class="sb-precio">Entrada: $14.990 CLP · fuera de Chile, 15 USD</p>
-      <p class="sb-aviso" id="sb-proximo"><strong>Próximo foro:</strong> jueves 17 de diciembre, 20:00 (Chile) · Trabajo · «Llegar a fin de año sin batería». Se realiza con un mínimo de 2 pagos al martes 15. Si no se junta, se devuelve el 100 %.</p>
+      <p class="sb-kicker">Comunidad gratuita · en Discord</p>
+      <h1 class="sb-h1">Círculo Endonautas</h1>
+      <p class="sb-sub">Para quienes empiezan mucho y terminan poco.</p>
+      <p class="sb-p">Un círculo en vivo cada lunes para salir de la vida en modo «mientras tanto»: elegir una cosa, sostenerla y terminarla, junto a personas que viven lo mismo. Lo guía Franco Jeria, terapeuta en salud integrativa y autor de <em>Endonautica</em>.</p>
+      <p class="sb-aviso"><strong>Círculo cero:</strong> lunes 28 de diciembre, 20:00 (Chile) · Cerrar el 2026 sin promesas vacías.<br /><strong>Temporada 1:</strong> doce lunes, del 4 de enero al 22 de marzo, a las 20:00 (Chile).</p>
       <div class="sb-acciones">
-        <a class="btn btn-p btn-lg" href="#entrada" data-producto="foro-trabajo-1712">Comprar mi entrada</a>
-        <a class="btn btn-o btn-lg" href="#calendario">Ver el calendario</a>
+        <a class="btn btn-p btn-lg" href={ENTRAR} target="_blank" rel="noopener" data-umami-event="circulo-entrar">Quiero entrar</a>
+        <a class="btn btn-o btn-lg" href="#como">Cómo es un círculo</a>
       </div>
-      <p class="sb-nota">Si llegaste desde el libro: lo que antes era el Círculo hoy son los foros Sin Batería.</p>
-    </div>
-  </section>
-
-  <section class="s s-alt">
-    <div class="container">
-      <h2 class="s-h sb-centro">Tres puertas y un tema nuevo</h2>
-      <div class="sb-grid">
-        {PUERTAS.map((p) => (
-          <article class="sb-card" id={p.id}>
-            <h3 class="sb-h3">{p.nombre}</h3>
-            <p class="sb-p">{p.para}</p>
-            <p class="sb-p">Se mira: {p.mira}</p>
-            <p class="sb-fecha"><strong>{p.cuando}</strong><br />{p.fechas}</p>
-            {p.id === 'trabajo'
-              ? <a class="btn btn-p sb-abajo" href="#entrada" data-producto="foro-trabajo-1712">Comprar entrada · Trabajo</a>
-              : <p class="sb-pronto sb-abajo">Las entradas se abren antes de su primera fecha.</p>}
-          </article>
-        ))}
-        <article class="sb-card" id="revoluciones">
-          <h3 class="sb-h3">Cuarta semana · Bajar las revoluciones</h3>
-          <p class="sb-p">Para personas adultas que quieran conocer prácticas simples para regular el sistema nervioso en el día a día.</p>
-          <p class="sb-fecha"><strong>Jueves 20:00</strong><br />4 de febrero</p>
-          <p class="sb-pronto sb-abajo">Las entradas se abren antes de su fecha.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="s" id="calendario">
-    <div class="container">
-      <h2 class="s-h sb-centro">Calendario</h2>
-      <div class="sb-tabla">
-        <table>
-          <thead><tr><th>Ciclo</th><th>Trabajo · 20:00</th><th>Crianza · 21:00</th><th>Negocio · 20:00</th><th>Cuarta semana · 20:00</th></tr></thead>
-          <tbody>{CALENDARIO.map((f) => <tr>{f.map((c) => <td>{c}</td>)}</tr>)}</tbody>
-        </table>
-      </div>
-      <p class="sb-nota sb-centro">Todos son jueves, en hora de Chile. El 24 y el 31 de diciembre no hay foro. Chile cambia de hora en abril: revisa la hora de tu país.</p>
+      <p class="sb-nota">Entrar es gratis: te enviamos el enlace de la comunidad por WhatsApp. Si llegaste desde el libro, el Círculo es esta comunidad.</p>
     </div>
   </section>
 
   <section class="s s-alt">
     <div class="container sb-angosto">
-      <h2 class="s-h">Cómo es un foro</h2>
+      <h2 class="s-h">¿Te suena?</h2>
+      <ul class="sb-frases">
+        {FRASES.map((f) => <li>«{f}»</li>)}
+      </ul>
+      <p class="sb-p">En psicología junguiana este patrón tiene nombre: <em>puer aeternus</em>, el eterno joven. No es flojera ni falta de talento. Es vivir en lo posible para no arriesgarse en lo real: mientras nada se elige del todo, nada puede fallar del todo.</p>
+      <p class="sb-p">La salida no es motivarse más. Es elegir una cosa, aceptar lo que se deja y sostener un acto pequeño todos los días, también cuando se vuelve aburrido. Eso se hace mejor en compañía.</p>
+    </div>
+  </section>
+
+  <section class="s" id="como">
+    <div class="container sb-angosto">
+      <h2 class="s-h">Cómo funciona</h2>
       <ol class="sb-lista">
-        <li><strong>Acuerdos</strong> de confidencialidad.</li>
-        <li><strong>Una idea</strong>, explicada con ejemplos de todos los días.</li>
-        <li><strong>Hoja de trabajo:</strong> escribes ahí mismo.</li>
-        <li><strong>Compartir</strong>, solo para quien quiera. Puedes usar el chat o escuchar.</li>
-        <li><strong>Cómo seguir</strong>, en los últimos minutos y sin obligación.</li>
+        <li><strong>Cada lunes, en vivo</strong>, en la sala de voz de Discord: una idea breve, un momento para compartir (solo para quien quiera, por voz o por chat) y un acto pequeño para la semana.</li>
+        <li><strong>Entre un lunes y otro</strong>, en el canal del acto del día, cada persona anota lo que hizo hoy por lo suyo. Hay una sola regla: nunca fallar dos días seguidos.</li>
+        <li><strong>Por temporadas</strong> de doce semanas, con fecha de inicio y de término. Lo que se empieza aquí tiene final.</li>
+        <li><strong>Gratis.</strong> Solo necesitas una cuenta de Discord, que también es gratuita.</li>
       </ol>
     </div>
   </section>
 
-  <section class="s" id="programa">
+  <section class="s s-alt">
     <div class="container sb-angosto">
-      <p class="sb-kicker">Un nicho, seis meses</p>
-      <h2 class="s-h">Programa de 6 meses</h2>
-      <p class="sb-p">Eliges una puerta: Trabajo, Crianza o Negocio. Incluye:</p>
+      <h2 class="s-h">Acuerdos</h2>
       <ul class="sb-lista">
-        <li><strong>6 foros en vivo en total</strong>, uno por mes: son los mismos foros de tu puerta.</li>
-        <li><strong>Grupo de WhatsApp continuo</strong> de tu puerta, sin horarios, entre un foro y otro. No es un canal de urgencias.</li>
-        <li>1 audio guiado al mes.</li>
-        <li>1 material de trabajo de tu puerta, que se entrega el segundo mes: «30 días, un límite por semana» (Trabajo), «Mapa de la carga invisible» (Crianza) o «Mapa de delegación» (Negocio).</li>
-        <li>El ebook <em>Endonautica</em>.</li>
+        <li>Lo que alguien comparte en el círculo no sale del círculo.</li>
+        <li>Nadie está obligado a hablar ni a encender la cámara.</li>
+        <li>Lo que comparten los participantes no se graba.</li>
+        <li>Es un espacio de autoconocimiento, no de terapia: no hay diagnósticos ni tratamientos.</li>
+        <li>Solo para mayores de 18 años.</li>
       </ul>
-      <p class="sb-p">No incluye otras sesiones en vivo ni consultoría individual.</p>
-      <p class="sb-precio">Pago único: $149.990 CLP / 150 USD · o 6 cuotas de $27.490 CLP / 27,50 USD (total $164.940 / 165 USD)</p>
-      <p class="sb-p">Si vienes de un foro y tomas el pago único dentro de las 72 horas siguientes, pagas $135.000 CLP / 135 USD: ese foro cuenta como el primero de tus seis. Es el único descuento y el enlace te llega después del foro.</p>
-      <p class="sb-p">Tus seis foros se cuentan desde el foro con el que entras o, si compras sin haber venido, desde el siguiente de tu puerta. Si un foro de tu puerta no se realiza, no se descuenta de tus seis.</p>
-      <div class="sb-acciones">
-        <a class="btn btn-p" href="#entrada" data-producto="programa-trabajo">Programa Trabajo · pago único</a>
-        <a class="btn btn-o" href="#entrada" data-producto="cuotas-trabajo">Programa Trabajo · en cuotas</a>
-      </div>
-      <p class="sb-nota">Los programas de Crianza y Negocio se abren con su primer foro, en enero.</p>
     </div>
   </section>
 
-  <section class="s s-alt" id="consultoria">
+  <section class="s" id="consultoria">
     <div class="container sb-angosto">
       <h2 class="s-h">Consultoría intrapersonal 1:1</h2>
       <p class="sb-precio">90 minutos · $69.990 CLP / 70 USD</p>
       <p class="sb-p">Una sesión individual con Franco para mirar algo propio con más detenimiento. Los horarios son limitados. No es terapia ni atención médica. Fuera de Chile, el horario se coordina después del pago.</p>
-      <div class="sb-acciones"><a class="btn btn-o" href="#entrada" data-producto="consultoria">Agendar una consultoría</a></div>
+      <div class="sb-acciones"><a class="btn btn-o" href="#entrada">Agendar una consultoría</a></div>
+      <p class="sb-nota">Los foros Sin Batería, sobre el agotamiento, y su programa de 6 meses están en pausa hasta marzo. Si tenías una entrada, escríbenos y te devolvemos el 100 %.</p>
     </div>
   </section>
 
-  <section class="s" id="entrada">
+  <section class="s s-alt" id="entrada">
     <div class="container sb-angosto">
-      <h2 class="s-h">Comprar</h2>
+      <h2 class="s-h">Agendar la consultoría</h2>
       <form id="sb-form" class="sb-form">
-        <label for="sb-producto">Qué quieres comprar</label>
-        <select id="sb-producto" required>
-          {Object.entries(PRODUCTOS).map(([id, p]) => <option value={id}>{p.nombre}</option>)}
-        </select>
+        <input id="sb-producto" type="hidden" value="consultoria" />
 
         <label for="sb-email">Tu correo (usa el mismo al pagar)</label>
         <input id="sb-email" type="email" required autocomplete="email" maxlength="120" />
 
-        <label for="sb-wa">Tu WhatsApp (opcional, para recordatorios)</label>
+        <label for="sb-wa">Tu WhatsApp (opcional, para coordinar el horario)</label>
         <input id="sb-wa" type="tel" autocomplete="tel" maxlength="30" />
 
         <label for="sb-donde">¿Dónde nos viste? (opcional)</label>
@@ -180,35 +118,31 @@ const CALENDARIO = [
         <input id="sb-web" class="sb-trampa" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
         <label class="sb-check"><input type="checkbox" required /> Soy mayor de 18 años.</label>
-        <label class="sb-check"><input type="checkbox" required /> <span>Acepto que Franco Jeria Castro (Endonautas) use mi correo, y mi WhatsApp si lo dejo, para enviarme el acceso, los recordatorios, el material, un resumen posterior con tres preguntas y la invitación al programa. Cada foro se hace con mínimo 2 pagos; si no se junta, se me devuelve el 100 %. <a href="/privacidad/">Política de privacidad</a>.</span></label>
-        <label class="sb-check"><input id="sb-avisos" type="checkbox" /> Quiero recibir avisos de próximos foros.</label>
+        <label class="sb-check"><input type="checkbox" required /> <span>Acepto que Franco Jeria Castro (Endonautas) use mi correo, y mi WhatsApp si lo dejo, para coordinar la consultoría y enviarme recordatorios. <a href="/privacidad/">Política de privacidad</a>.</span></label>
+        <label class="sb-check"><input id="sb-avisos" type="checkbox" /> Quiero recibir avisos del Círculo Endonautas.</label>
 
-        <p class="sb-nota" id="sb-cerrado" hidden>La venta de esta entrada ya cerró. Las del próximo foro se abren pronto.</p>
         <div class="sb-acciones">
           <button type="submit" class="btn btn-p" data-moneda="cl">Pagar en Chile ·&nbsp;<span></span></button>
           <button type="submit" class="btn btn-o" data-moneda="ext">Pagar fuera de Chile ·&nbsp;<span></span></button>
         </div>
-        <p class="sb-error" id="sb-error" role="alert" hidden>No pudimos guardar tus datos. Inténtalo de nuevo o <a href="https://wa.me/56938713033?text=Hola%20Franco%2C%20no%20pude%20comprar%20en%20la%20p%C3%A1gina%20de%20Sin%20Bater%C3%ADa" target="_blank" rel="noopener">escríbenos por WhatsApp</a>.</p>
-        <p class="sb-nota">No te preguntamos nada sobre tu salud. Revisamos cada pago a mano y te escribimos con el enlace de Meet y el Kit de emergencia emocional: Estrés (PDF).</p>
+        <p class="sb-error" id="sb-error" role="alert" hidden>No pudimos guardar tus datos. Inténtalo de nuevo o <a href="https://wa.me/56938713033?text=Hola%20Franco%2C%20no%20pude%20agendar%20la%20consultor%C3%ADa" target="_blank" rel="noopener">escríbenos por WhatsApp</a>.</p>
+        <p class="sb-nota">No te preguntamos nada sobre tu salud. Revisamos cada pago a mano y te escribimos para coordinar el horario.</p>
       </form>
     </div>
   </section>
 
-  <section class="s s-alt" id="preguntas">
+  <section class="s" id="preguntas">
     <div class="container sb-angosto sb-faq">
       <h2 class="s-h">Preguntas frecuentes</h2>
       <details><summary>¿Es terapia?</summary><p>No. Es un espacio grupal de autoconocimiento. No hay diagnóstico, tratamiento ni atención clínica. Si ya tienes un proceso con un profesional, mantenlo.</p></details>
-      <details><summary>¿Qué pasa si no se juntan 2?</summary><p>El foro no se hace y se devuelve el 100 % de la entrada por el mismo medio de pago. Te avisamos el martes anterior. Quienes están en el programa cuentan para ese mínimo.</p></details>
-      <details><summary>¿Qué datos se recogen?</summary><p>Tu correo; tu WhatsApp y dónde nos viste, si quieres dejarlos; lo que elegiste comprar y la fecha en que aceptaste. El pago lo procesan Mercado Pago o PayPal. Después del foro hay tres preguntas voluntarias, y el programa tiene cuestionarios breves. Ninguna pregunta es sobre salud, diagnósticos, licencias ni medicamentos: no escribas esos datos ni nombres de otras personas; si aparecen, se borran. Para borrar tus datos: <a href="mailto:hola@endonautas.cl">hola@endonautas.cl</a>.</p></details>
+      <details><summary>¿Cuesta algo?</summary><p>No. La comunidad y los círculos de la temporada 1 son gratuitos.</p></details>
+      <details><summary>¿Necesito saber usar Discord?</summary><p>No. Basta con crear una cuenta gratuita, y funciona desde el navegador, el computador o el teléfono. Puedes usar un nombre que no te identifique.</p></details>
+      <details><summary>¿Tengo que hablar o encender la cámara?</summary><p>No. Puedes escuchar, escribir en el chat o hablar, como prefieras.</p></details>
+      <details><summary>¿Se graba?</summary><p>Lo que comparten los participantes no se graba ni se guarda.</p></details>
       <details><summary>¿Y si estoy muy mal?</summary><p>Este no es un espacio de crisis y no puede atender una urgencia. Si piensas en hacerte daño o sientes que no puedes más, pide ayuda ahora: <strong>*4141</strong>, Línea de Prevención del Suicidio del Ministerio de Salud de Chile, gratuita, las 24 horas, desde celulares (<a href="https://www.minsal.cl/linea-de-atencion-4141-no-estas-solo-no-estas-sola/" target="_blank" rel="noopener">MINSAL</a>); <strong>131</strong> (SAMU) ante una emergencia, o el servicio de urgencia más cercano. Fuera de Chile, el número de emergencias de tu país.</p></details>
-      <details><summary>¿Se graba?</summary><p>Solo se graba la parte de teoría, que Franco graba aparte. El compartir y el chat no se graban ni se guardan.</p></details>
-      <details><summary>¿Tengo que hablar o encender la cámara?</summary><p>No.</p></details>
-      <details><summary>¿Y si estoy con licencia médica?</summary><p>Antes de comprar, consúltalo con quien te atiende y respeta las indicaciones de tu reposo. Aquí no se emiten licencias, informes ni certificados.</p></details>
-      <details><summary>¿Y si no puedo asistir?</summary><p>Si avisas antes del martes anterior, se te devuelve la entrada. Después, puedes usarla en el siguiente foro de la misma puerta.</p></details>
-      <details><summary>¿Cómo funcionan las cuotas?</summary><p>Son 6 cobros mensuales automáticos por el programa completo. Si un cobro falla, el acceso se pausa hasta regularizarlo.</p></details>
-      <details><summary>¿Hay descuento?</summary><p>Solo el abono de la entrada para quien toma el pago único dentro de las 72 horas siguientes a un foro.</p></details>
+      <details><summary>¿Qué datos se recogen?</summary><p>Para entrar al Círculo no llenas ningún formulario. La comunidad funciona en Discord, que tiene su propia política de privacidad. Si agendas una consultoría, guardamos tu correo; tu WhatsApp y dónde nos viste, si quieres dejarlos; lo que elegiste y la fecha en que aceptaste. El pago lo procesan Mercado Pago o PayPal. Ninguna pregunta es sobre salud: no escribas diagnósticos, medicamentos ni nombres de otras personas; si aparecen, se borran. Para borrar tus datos: <a href="mailto:hola@endonautas.cl">hola@endonautas.cl</a>.</p></details>
       <details><summary>¿Pueden participar menores?</summary><p>No. Todo es para mayores de 18.</p></details>
-      <p class="sb-nota">Franco Jeria, terapeuta en salud integrativa y autor de <em>Endonautica</em>, guía cada foro en vivo. Espacio grupal de autoconocimiento: no reemplaza la atención de salud. Ante una emergencia: *4141 o 131.</p>
+      <p class="sb-nota">Franco Jeria, terapeuta en salud integrativa y autor de <em>Endonautica</em>, guía cada círculo en vivo. Espacio grupal de autoconocimiento: no reemplaza la atención de salud. Ante una emergencia: *4141 o 131.</p>
     </div>
   </section>
 
@@ -216,9 +150,7 @@ const CALENDARIO = [
     const form = document.getElementById('sb-form');
     const sel = document.getElementById('sb-producto');
     const botones = [...form.querySelectorAll('button[data-moneda]')];
-    const cerrado = document.getElementById('sb-cerrado');
     const error = document.getElementById('sb-error');
-    const vencido = (p) => p.cierra && Date.now() > Date.parse(p.cierra);
 
     // El canal llega como ?utm_source=… (antes del #) y se recuerda durante la visita.
     const utm = new URLSearchParams(location.search).get('utm_source');
@@ -226,15 +158,7 @@ const CALENDARIO = [
 
     function pintar() {
       const p = PRODUCTOS[sel.value];
-      botones.forEach((b) => { b.querySelector('span').textContent = p[b.dataset.moneda].precio; b.disabled = !!vencido(p); });
-      cerrado.hidden = !vencido(p);
-    }
-    document.querySelectorAll('a[data-producto]').forEach((a) =>
-      a.addEventListener('click', () => { sel.value = a.dataset.producto; pintar(); }));
-    sel.addEventListener('change', pintar);
-    if (vencido(PRODUCTOS['foro-trabajo-1712'])) {
-      sel.value = 'programa-trabajo';
-      document.getElementById('sb-proximo').textContent = 'Las entradas del próximo foro se abren pronto. Mira el calendario.';
+      botones.forEach((b) => { b.querySelector('span').textContent = p[b.dataset.moneda].precio; b.disabled = false; });
     }
     pintar();
 
@@ -243,15 +167,15 @@ const CALENDARIO = [
       e.preventDefault();
       const moneda = e.submitter?.dataset.moneda;
       const p = PRODUCTOS[sel.value];
-      if (!moneda || vencido(p) || document.getElementById('sb-web').value) return;
+      if (!moneda || document.getElementById('sb-web').value) return;
       error.hidden = true;
       botones.forEach((b) => (b.disabled = true));
       const origen = sessionStorage.getItem('sb-origen') || 'directo';
       const mensaje = [
-        'SIN BATERÍA', `producto: ${sel.value}`, `moneda: ${moneda === 'cl' ? 'CLP' : 'USD'}`,
+        'CÍRCULO ENDONAUTAS', `producto: ${sel.value}`, `moneda: ${moneda === 'cl' ? 'CLP' : 'USD'}`,
         `dónde nos vio: ${document.getElementById('sb-donde').value || '—'}`, `origen: ${origen}`,
         'mayor de 18: sí', 'acepta uso de datos: sí',
-        `avisos de próximos foros: ${document.getElementById('sb-avisos').checked ? 'sí' : 'no'}`,
+        `avisos del círculo: ${document.getElementById('sb-avisos').checked ? 'sí' : 'no'}`,
       ].join(' | ');
       try {
         const r = await fetch('/api/contact', {
@@ -272,7 +196,6 @@ const CALENDARIO = [
 
 <style>
   .sb-hero, .sb-angosto { max-width: 68ch; }
-  .sb-centro { text-align: center; }
   .sb-kicker { font-size: .88rem; color: var(--accent); font-weight: 600; margin-bottom: .6rem; text-transform: uppercase; letter-spacing: .04em; }
   .sb-h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.6rem, 7vw, 4rem); line-height: 1.05; letter-spacing: -.03em; margin-bottom: .6rem; }
   .sb-sub { font-size: 1.25rem; color: var(--text); margin-bottom: 1rem; text-wrap: balance; }
@@ -282,17 +205,8 @@ const CALENDARIO = [
   .sb-aviso :global(strong) { color: var(--text); }
   .sb-acciones { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.2rem 0; }
   .sb-nota { font-size: .84rem; line-height: 1.6; color: var(--text-dim); margin-top: .8rem; }
-  .sb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-top: 2rem; }
-  .sb-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 1.5rem; scroll-margin-top: 90px; }
-  .sb-h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; color: var(--text); margin-bottom: .7rem; }
-  .sb-fecha { font-size: .9rem; line-height: 1.7; color: var(--text-muted); margin: .4rem 0 1.2rem; }
-  .sb-fecha strong { color: var(--text); }
-  .sb-abajo { margin-top: auto; }
-  .sb-pronto { font-size: .84rem; color: var(--text-dim); }
-  .sb-tabla { overflow-x: auto; margin-top: 1.6rem; }
-  .sb-tabla table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .9rem; color: var(--text-muted); }
-  .sb-tabla th, .sb-tabla td { border-bottom: 1px solid var(--border); padding: .7rem .6rem; text-align: left; }
-  .sb-tabla th { color: var(--text); font-weight: 600; }
+  .sb-frases { list-style: none; padding: 0; margin: 1.2rem 0 1.4rem; display: grid; gap: .6rem; }
+  .sb-frases li { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: .8rem 1rem; color: var(--text); font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
   .sb-lista { padding-left: 1.2rem; display: flex; flex-direction: column; gap: .6rem; margin-bottom: 1rem; color: var(--text-muted); line-height: 1.65; font-size: .96rem; }
   .sb-lista strong { color: var(--text); }
   .sb-form { display: flex; flex-direction: column; gap: .5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
@@ -307,5 +221,5 @@ const CALENDARIO = [
   .sb-faq details { border-bottom: 1px solid var(--border); }
   .sb-faq summary { cursor: pointer; padding: 1rem 0; color: var(--text); font-weight: 600; }
   .sb-faq details p { color: var(--text-muted); line-height: 1.7; font-size: .95rem; padding-bottom: 1rem; }
-  #programa, #consultoria, #entrada, #calendario, #preguntas { scroll-margin-top: 80px; }
+  #como, #consultoria, #entrada, #preguntas { scroll-margin-top: 80px; }
 </style>

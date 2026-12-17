@@ -5,9 +5,11 @@
 // funnel: ids, forms de checkout, script ?herida= y los 3 eventos Umami.
 import Layout from '../layouts/Layout.astro';
 import { HERIDAS } from '../data/heridas';
+import { FRAGMENTOS_LIBRO, PAGINA_HERIDAS } from '../data/fragmentos-libro';
 
-const HERIDAS_MIN = HERIDAS.map(({ id, herida, mascara, frase, intro }) => ({
-  id, herida, mascara, frase, intro: intro[0],
+// `libro` = párrafo textual de Endonautica (no el `intro` del test): la sección dice «del libro».
+const HERIDAS_MIN = HERIDAS.map(({ id, herida, mascara, frase }) => ({
+  id, herida, mascara, frase, libro: FRAGMENTOS_LIBRO[id],
 }));
 
 // Fallback estático del fragmento de muestra: si el JS no corre (bloqueador, red),
@@ -179,14 +181,14 @@ const description = 'El mapa que nadie te dio para navegar tu mundo interior. En
   <!-- ── MUESTRA DEL FRAMEWORK ── -->
   <section class="sec" id="muestra">
     <div class="wrap wrap-narrow">
-      <p class="eyebrow">Un fragmento real</p>
+      <p class="eyebrow">Del libro · pág. {PAGINA_HERIDAS}</p>
       <h2 class="sec-h" id="m-title">La herida de abandono, en el libro</h2>
       <div class="quote-card">
-        <p class="m-text" id="m-text">{MUESTRA_DEFAULT?.intro}</p>
+        <p class="m-text" id="m-text">{MUESTRA_DEFAULT?.libro}</p>
       </div>
       <p class="m-foot">
-        Esto es un fragmento de una sola herida. El libro completo tiene esta y
-        las otras cuatro, desarrolladas igual de a fondo — más todo lo demás.
+        Así presenta el libro esta herida, junto a las otras cuatro. El resto de
+        Endonautica es el terreno donde viven: identidad, inconsciente, cuerpo y propósito.
       </p>
     </div>
   </section>
@@ -326,7 +328,7 @@ const description = 'El mapa que nadie te dio para navegar tu mundo interior. En
       </div>
       <div class="faq-item">
         <button type="button" class="faq-q">¿Hay algo más después del ebook?</button>
-        <div class="faq-a"><p>Sí: los <a href="/circulo/">foros en vivo Sin Batería</a>, sobre el agotamiento en el trabajo, la crianza y el negocio propio.</p></div>
+        <div class="faq-a"><p>Sí: el <a href="/circulo/">Círculo Endonautas</a>, una comunidad gratuita con un círculo en vivo cada lunes, para quienes empiezan mucho y terminan poco.</p></div>
       </div>
     </div>
   </section>
@@ -350,7 +352,7 @@ const description = 'El mapa que nadie te dio para navegar tu mundo interior. En
             'ese resultado — de dónde viene, cómo se sostiene, y cómo empezar a moverla.';
         }
         document.getElementById('m-title').textContent = 'La herida de ' + h.herida.toLowerCase() + ', en el libro';
-        document.getElementById('m-text').textContent = h.intro;
+        document.getElementById('m-text').textContent = h.libro;
       }
 
       // hero reveal (arriba del fold, siempre visible por defecto — la clase solo anima)

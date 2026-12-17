@@ -40,6 +40,10 @@ const description = 'Empieza por el Test de Heridas gratis, o compra el libro La
        data-umami-event="links-click" data-umami-event-destino="cuaderno-2027">
       Cuaderno 2027 <span>(nuevo · $3.990)</span>
     </a>
+    <a class="lk-btn lk-btn--ghost" href="/circulo/?utm_source=links"
+       data-umami-event="links-click" data-umami-event-destino="circulo">
+      Círculo Endonautas <span>(gratis · cada lunes)</span>
+    </a>
     <a class="lk-btn lk-btn--ghost" href="/test-autoestima" data-promover
        data-umami-event="links-click" data-umami-event-destino="test-autoestima">
       Test de Autoestima <span>(nuevo · gratis)</span>
@@ -62,7 +66,11 @@ const description = 'Empieza por el Test de Heridas gratis, o compra el libro La
       if (b && new Date() >= new Date(b.getAttribute('data-hasta') + 'T00:00:00-03:00')) {
         b.remove();
         var t = document.querySelector('[data-promover]');
-        if (t) { t.classList.remove('lk-btn--ghost'); t.classList.add('lk-btn--primary'); }
+        if (t) {
+          t.classList.remove('lk-btn--ghost'); t.classList.add('lk-btn--primary');
+          var primero = document.querySelector('.lk-btn'); // el principal siempre va arriba
+          if (primero && primero !== t) primero.before(t);
+        }
       }
     })();
   </script>

@@ -60,7 +60,7 @@ cosmos (eso era antes).
 |------|---------|--------|
 | `/` | `src/pages/index.astro` | **Landing del libro Endonautica** ($17). Era `/ebook`; se movió acá con `git mv` el 08-30. Usa `<Layout navHideCta>`. Mantiene TODO el funnel (ids, forms MP/PayPal, script `?herida=`, 3 eventos Umami). |
 | `/para-terapeutas/` | `src/pages/para-terapeutas.astro` | **Landing del SaaS (única)**. Era `software.astro`; fusiona lo que antes estaba en `/software` + `/profesionales`. Hero, reconoc, dif, incluye, navegante, comunidad, preview, franco, precios, FAQ, newsletter. |
-| `/circulo/` | `src/pages/circulo.astro` | **Foros «Sin Batería»** (2026-12-05, reemplaza los planes del Círculo): compra con consentimiento guardado en D1 vía `/api/contact` antes de ir al pago; links en `../foros/04_pagos/links.md`. Usa `<Layout sinPixel>` (sin píxel de Meta). La entrada del 17-12 se cierra sola. |
+| `/circulo/` | `src/pages/circulo.astro` | **Círculo Endonautas** (2026-12-17): comunidad gratuita en Discord para el patrón puer («empiezan mucho y terminan poco»), círculo en vivo cada lunes 20:00 (Chile); círculo cero 28-12-2026, temporada 1 del 04-01 al 22-03-2027. CTA `ENTRAR` = WhatsApp hasta que exista la invitación permanente de Discord. Mantiene la consultoría 1:1 (consentimiento en D1 vía `/api/contact` antes del pago). Foros «Sin Batería» en pausa hasta marzo (versión anterior: `74562bd`). Usa `<Layout sinPixel>`. |
 | `/test-heridas-de-infancia/` | `src/pages/test-heridas-de-infancia.astro` | Lead magnet SEO (ver abajo). Sus CTAs de resultado apuntan a `/?herida=<slug>`. |
 | `/heridas/<slug>/` | `src/pages/heridas/[slug].astro` | 5 páginas long-tail (`getStaticPaths` desde `src/data/heridas.ts`). CTAs a `/?herida=<slug>`. |
 | `/blog/` + `/blog/<slug>/` | `src/pages/blog/` | Blog. El CTA de cada post apunta a `/` (era `app…/tests/mapa-patrones/`). **Voseo pendiente de pasar a neutro** (33 posts). |
@@ -89,8 +89,9 @@ cosmos (eso era antes).
   **Al tocar el hero, cambiar el HTML, no el script.**
 - **Solo un slug válido personaliza** (2026-09-29, `5f7acac`): `?herida=xyz` / `ABANDONO` muestran el
   hero frío y `origen='frio'`. Antes caían en abandono con "Tu resultado: …" (asignaba un resultado falso).
-- **`#m-text` tiene fallback estático** (frontmatter `MUESTRA_DEFAULT` = fragmento de abandono):
-  si el JS no corre, la sección no queda vacía. El JS lo reescribe para otras heridas.
+- **`#m-text` tiene fallback estático** (frontmatter `MUESTRA_DEFAULT` = fragmento de abandono). Desde el 2026-12-17 el texto sale de
+  `src/data/fragmentos-libro.ts` (párrafos textuales del libro, pág. 156), no de `heridas.ts`: la sección dice «del libro».
+  Si el JS no corre, la sección no queda vacía. El JS lo reescribe para otras heridas.
 - **Checkout:** 2 `<form method="POST">` a `https://app.endonautas.cl/pago/ebook/comprar/{mp,paypal}/`,
   hidden `canal_origen="ebook-landing"`, `name="email"`. `class="buy-form"` (el script de Umami
   la usa). **No cambiar el `action` ni los campos.**
