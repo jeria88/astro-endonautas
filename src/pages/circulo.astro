@@ -9,9 +9,10 @@ import Layout from '../layouts/Layout.astro';
 const title = 'Círculo Endonautas · para quienes empiezan mucho y terminan poco | Endonautas';
 const description = 'Comunidad gratuita en Discord con un círculo en vivo cada lunes, guiado por Franco Jeria: elegir una cosa, sostenerla y terminarla. Primer círculo: lunes 28 de diciembre, 20:00 (Chile).';
 
-// Mientras no exista la invitación permanente de Discord, se entra pidiendo el enlace por WhatsApp.
-// Cuando exista, ENTRAR pasa a ser esa invitación (discord.gg/…) y cambia la nota del hero.
-const ENTRAR = 'https://wa.me/56938713033?text=' + encodeURIComponent('Hola Franco, quiero entrar al Círculo Endonautas');
+// Invitación permanente al servidor ENDONAUTAS (creada 2026-12-17): no caduca, usos ilimitados,
+// aterriza en #bienvenida. WhatsApp queda como segunda vía para quien prefiere preguntar antes.
+const ENTRAR = 'https://discord.gg/6h8JFefgRt';
+const WHATSAPP = 'https://wa.me/56938713033?text=' + encodeURIComponent('Hola Franco, tengo una pregunta sobre el Círculo Endonautas');
 
 const PAYPAL = 'https://www.paypal.com/ncp/payment/';
 const PRODUCTOS = {
@@ -46,7 +47,7 @@ const FRASES = [
         <a class="btn btn-p btn-lg" href={ENTRAR} target="_blank" rel="noopener" data-umami-event="circulo-entrar">Quiero entrar</a>
         <a class="btn btn-o btn-lg" href="#como">Cómo es un círculo</a>
       </div>
-      <p class="sb-nota">Entrar es gratis: te enviamos el enlace de la comunidad por WhatsApp. Si llegaste desde el libro, el Círculo es esta comunidad.</p>
+      <p class="sb-nota">Entrar es gratis: el botón abre la invitación a la comunidad en Discord. ¿Prefieres preguntar antes? <a href={WHATSAPP} target="_blank" rel="noopener" data-umami-event="circulo-whatsapp">Escríbele a Franco por WhatsApp</a>. Si llegaste desde el libro, el Círculo es esta comunidad.</p>
     </div>
   </section>
 
