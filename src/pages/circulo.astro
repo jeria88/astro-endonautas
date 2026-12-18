@@ -17,9 +17,11 @@ const WHATSAPP = 'https://wa.me/56938713033?text=' + encodeURIComponent('Hola Fr
 const PAYPAL = 'https://www.paypal.com/ncp/payment/';
 const PRODUCTOS = {
   consultoria: {
-    nombre: 'Consultoría intrapersonal 1:1 · 90 minutos',
-    cl: { precio: '$69.990 CLP', url: 'https://app.endonautas.cl/pago/consultoria/?origen=circulo' },
-    ext: { precio: '70 USD', url: PAYPAL + 'PLB-CM3YMQEMX3EP' },
+    nombre: 'Sesión intrapersonal 1:1 · 60 minutos',
+    cl: { precio: '$19.990 CLP', url: 'https://app.endonautas.cl/pago/consultoria/?origen=circulo' },
+    // Fuera de Chile: el link de PayPal era de 70 USD (sesión de 90 min). Sin link de 20 USD todavía,
+    // el botón lleva a WhatsApp para coordinar (2026-12-18).
+    ext: { precio: '20 USD', url: 'https://wa.me/56938713033?text=' + encodeURIComponent('Hola Franco, quiero agendar la sesión 1:1 desde fuera de Chile') },
   },
 };
 
@@ -118,8 +120,8 @@ const FRASES = [
 
   <section class="s" id="consultoria">
     <div class="container sb-angosto">
-      <h2 class="s-h">Consultoría intrapersonal 1:1</h2>
-      <p class="sb-precio">90 minutos · $69.990 CLP / 70 USD</p>
+      <h2 class="s-h">Sesión intrapersonal 1:1</h2>
+      <p class="sb-precio">60 minutos · $19.990 CLP / 20 USD</p>
       <p class="sb-p">Una sesión individual con Franco para mirar algo propio con más detenimiento. Los horarios son limitados. No es terapia ni atención médica. Fuera de Chile, el horario se coordina después del pago.</p>
       <div class="sb-acciones"><a class="btn btn-o" href="#entrada">Agendar una consultoría</a></div>
       <p class="sb-nota">Los foros Sin Batería, sobre el agotamiento, y su programa de 6 meses están en pausa hasta marzo. Si tenías una entrada, escríbenos y te devolvemos el 100 %.</p>
