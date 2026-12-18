@@ -23,14 +23,35 @@ const PRODUCTOS = {
   },
 };
 
-// Frases en primera persona: así se describe quien vive el patrón (no con la palabra «puer»).
+// Frases en primera persona: así se describe quien vive el patrón. Nunca se nombra el patrón en
+// público (decisión de Franco, 2026-12-17). Cada frase lleva su respuesta, como la página del tema de
+// Healthy Gamer: lo que hay debajo, la defensa, el costo y qué hace el círculo. Textos aprobados
+// por Franco (borradores en ~/Proyectos/endonautas/circulo/temporada-1-borradores.md).
 const FRASES = [
-  'Tengo varios proyectos empezados y ninguno terminado.',
-  'Siento que mi vida de verdad todavía no empieza.',
-  'Cuando algo se vuelve rutina, pierdo las ganas y salto a lo siguiente.',
-  'Antes de empezar, necesito estar seguro de que va a salir bien.',
-  'Me cuesta elegir, porque elegir una cosa es renunciar a las otras.',
-  'Sé lo que tengo que hacer. Lo que no entiendo es por qué no lo hago.',
+  {
+    frase: 'Tengo varios proyectos empezados y ninguno terminado.',
+    respuesta: 'Empezar da la sensación de avanzar sin el riesgo de ser evaluado. Lo terminado se puede juzgar; lo empezado todavía promete. Por eso los proyectos se quedan a medio camino, y el costo es una vida llena de borradores. En el círculo eliges uno, solo uno, y lo sostienes con un acto pequeño cada día.',
+  },
+  {
+    frase: 'Siento que mi vida de verdad todavía no empieza.',
+    respuesta: 'Es vivir en modo «mientras tanto». El trabajo, la ciudad o la relación de ahora parecen provisionales, un paso previo a la vida real. La defensa es no instalarse en nada, para que nada te atrape. El costo es que los años pasan igual, solo que sin ti adentro. La vida empieza el día en que eliges algo de lo que ya tienes delante.',
+  },
+  {
+    frase: 'Cuando algo se vuelve rutina, pierdo las ganas y salto a lo siguiente.',
+    respuesta: 'Lo nuevo trae una chispa que la repetición no tiene. Cuando la chispa se apaga, sientes que pierdes el tiempo, y saltar parece la salida. Pero todo lo que vale la pena tiene una etapa aburrida, y es ahí donde se decide si termina. En el círculo trabajamos justo esa etapa: sostener cuando ya no entusiasma.',
+  },
+  {
+    frase: 'Antes de empezar, necesito estar seguro de que va a salir bien.',
+    respuesta: 'Esa seguridad nunca llega antes, porque solo se consigue haciendo. Esperarla te protege de equivocarte, y también de vivir. Detrás suele haber algo aprendido hace mucho: que fallar te dejaba expuesto. En el círculo el acto es tan pequeño que no necesita garantías: diez minutos hoy, aunque salgan mal.',
+  },
+  {
+    frase: 'Me cuesta elegir, porque elegir una cosa es renunciar a las otras.',
+    respuesta: 'Es cierto: elegir es renunciar, y por eso cuesta. Mientras no eliges, todas las posibilidades siguen vivas en tu cabeza y ninguna en tu vida. El duelo por lo que dejas es parte del camino, no una señal de que elegiste mal. En la temporada eliges una cosa y miras de frente lo que sueltas.',
+  },
+  {
+    frase: 'Sé lo que tengo que hacer. Lo que no entiendo es por qué no lo hago.',
+    respuesta: 'Saber no alcanza, porque no es un problema de información. Una parte de ti gana algo con no hacerlo: no exponerse, no comprobar sus límites, seguir siendo una promesa. Entenderla ayuda, pero lo que la mueve es la práctica: un acto pequeño cada día, con otros que te ven. Para eso existe el círculo.',
+  },
 ];
 ---
 <Layout title={title} description={description} sinPixel>
@@ -55,10 +76,18 @@ const FRASES = [
     <div class="container sb-angosto">
       <h2 class="s-h">¿Te suena?</h2>
       <ul class="sb-frases">
-        {FRASES.map((f) => <li>«{f}»</li>)}
+        {FRASES.map(({ frase, respuesta }) => (
+          <li>
+            <p class="sb-frase">«{frase}»</p>
+            <p class="sb-resp">{respuesta}</p>
+          </li>
+        ))}
       </ul>
       <p class="sb-p">No es flojera ni falta de talento. Es vivir en lo posible para no arriesgarse en lo real: mientras nada se elige del todo, nada puede fallar del todo.</p>
       <p class="sb-p">La salida no es motivarse más. Es elegir una cosa, aceptar lo que se deja y sostener un acto pequeño todos los días, también cuando se vuelve aburrido. Eso se hace mejor en compañía.</p>
+      <div class="sb-acciones">
+        <a class="btn btn-p" href={ENTRAR} target="_blank" rel="noopener" data-umami-event="circulo-entrar" data-umami-event-desde="frases">Quiero entrar</a>
+      </div>
     </div>
   </section>
 
@@ -80,7 +109,7 @@ const FRASES = [
       <ul class="sb-lista">
         <li>Lo que alguien comparte en el círculo no sale del círculo.</li>
         <li>Nadie está obligado a hablar ni a encender la cámara.</li>
-        <li>Lo que comparten los participantes no se graba.</li>
+        <li>Franco graba solo su parte de cada círculo. Lo que comparten los participantes no se graba, salvo que alguien acepte antes y por escrito que se difunda un fragmento suyo, con el rostro cubierto si lo pide. Negarse no tiene ninguna consecuencia.</li>
         <li>Es un espacio de autoconocimiento, no de terapia: no hay diagnósticos ni tratamientos.</li>
         <li>Solo para mayores de 18 años.</li>
       </ul>
@@ -139,7 +168,7 @@ const FRASES = [
       <details><summary>¿Cuesta algo?</summary><p>No. La comunidad y los círculos de la temporada 1 son gratuitos.</p></details>
       <details><summary>¿Necesito saber usar Discord?</summary><p>No. Basta con crear una cuenta gratuita, y funciona desde el navegador, el computador o el teléfono. Puedes usar un nombre que no te identifique.</p></details>
       <details><summary>¿Tengo que hablar o encender la cámara?</summary><p>No. Puedes escuchar, escribir en el chat o hablar, como prefieras.</p></details>
-      <details><summary>¿Se graba?</summary><p>Lo que comparten los participantes no se graba ni se guarda.</p></details>
+      <details><summary>¿Se graba?</summary><p>Franco graba solo su parte, la idea que trae cada lunes, para publicarla después. Lo que comparten los participantes no se graba ni se guarda. Si alguna vez quisiera difundir unos segundos de lo que alguien compartió, se lo pide antes y por escrito a esa persona, que puede pedir que se cubra su rostro o decir que no, sin ninguna consecuencia.</p></details>
       <details><summary>¿Y si estoy muy mal?</summary><p>Este no es un espacio de crisis y no puede atender una urgencia. Si piensas en hacerte daño o sientes que no puedes más, pide ayuda ahora: <strong>*4141</strong>, Línea de Prevención del Suicidio del Ministerio de Salud de Chile, gratuita, las 24 horas, desde celulares (<a href="https://www.minsal.cl/linea-de-atencion-4141-no-estas-solo-no-estas-sola/" target="_blank" rel="noopener">MINSAL</a>); <strong>131</strong> (SAMU) ante una emergencia, o el servicio de urgencia más cercano. Fuera de Chile, el número de emergencias de tu país.</p></details>
       <details><summary>¿Qué datos se recogen?</summary><p>Para entrar al Círculo no llenas ningún formulario. La comunidad funciona en Discord, que tiene su propia política de privacidad. Si agendas una consultoría, guardamos tu correo; tu WhatsApp y dónde nos viste, si quieres dejarlos; lo que elegiste y la fecha en que aceptaste. El pago lo procesan Mercado Pago o PayPal. Ninguna pregunta es sobre salud: no escribas diagnósticos, medicamentos ni nombres de otras personas; si aparecen, se borran. Para borrar tus datos: <a href="mailto:hola@endonautas.cl">hola@endonautas.cl</a>.</p></details>
       <details><summary>¿Pueden participar menores?</summary><p>No. Todo es para mayores de 18.</p></details>
@@ -208,6 +237,8 @@ const FRASES = [
   .sb-nota { font-size: .84rem; line-height: 1.6; color: var(--text-dim); margin-top: .8rem; }
   .sb-frases { list-style: none; padding: 0; margin: 1.2rem 0 1.4rem; display: grid; gap: .6rem; }
   .sb-frases li { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: .8rem 1rem; color: var(--text); font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
+  .sb-frase { margin: 0 0 .4rem; font-weight: 600; color: var(--text); }
+  .sb-resp { margin: 0; color: var(--text-muted); font-size: .95rem; line-height: 1.6; text-wrap: pretty; }
   .sb-lista { padding-left: 1.2rem; display: flex; flex-direction: column; gap: .6rem; margin-bottom: 1rem; color: var(--text-muted); line-height: 1.65; font-size: .96rem; }
   .sb-lista strong { color: var(--text); }
   .sb-form { display: flex; flex-direction: column; gap: .5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
